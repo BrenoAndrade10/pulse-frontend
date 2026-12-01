@@ -87,6 +87,7 @@ export const sanitizeEvent = (raw: unknown, now: number) => {
 		visitorId,
 		pageviewId: cleanId(raw.pageviewId, ID_PATTERN),
 		featureId: pick(raw.featureId, FEATURE_IDS),
+		parentFeatureId: pick(raw.parentFeatureId, FEATURE_IDS),
 		sectionId: pick(raw.sectionId, SECTION_IDS),
 		operationType: pick(raw.operationType, OPERATION_TYPES),
 		planId: cleanId(raw.planId, SLUG_PATTERN, 40),
@@ -96,8 +97,19 @@ export const sanitizeEvent = (raw: unknown, now: number) => {
 		scenario: pick(raw.scenario, SCENARIO_IDS),
 		detail: cleanText(raw.detail, 80),
 		attribution: sanitizeAttribution(raw.attribution),
+		firstTouch: sanitizeAttribution(raw.firstTouch),
+		lastTouch: sanitizeAttribution(raw.lastTouch),
 		...sanitizeContext(raw)
 	};
+	for (const key of [
+		'action',
+		'componentId',
+		'selectedOption',
+		'ctaId',
+		'ctaOrigin',
+		'interactionOrigin'
+	] as const)
+		event[key] = cleanText(raw[key], 80);
 	const price = toMoney(raw.displayedPrice);
 	if (price !== undefined) event.displayedPrice = price;
 	for (const key of ['step', 'maxStep', 'totalSteps'])
@@ -145,6 +157,7 @@ export const sanitizeSnapshot = (raw: unknown, now: number) => {
 		returning: toBool(raw.returning),
 		firstActivityAt: first,
 		lastActivityAt: last,
+		firstInteractionSeconds: toInt(raw.firstInteractionSeconds, 0, 86400),
 		activeSeconds: toInt(raw.activeSeconds, 0, 86400),
 		totalSeconds: toInt(raw.totalSeconds, 0, 7 * 86400),
 		maxScroll: toInt(raw.maxScroll, 0, 100),
@@ -157,12 +170,14 @@ export const sanitizeSnapshot = (raw: unknown, now: number) => {
 		demoInteractions: toInt(raw.demoInteractions, 0, 100000),
 		demoStats: sanitizeDemoStats(raw.demoStats),
 		scenariosExplored: list(raw.scenariosExplored, SCENARIO_IDS),
+		lastViewedSection: pick(raw.lastViewedSection, SECTION_IDS),
 		viewedPricing: toBool(raw.viewedPricing),
 		commercialInterest: toBool(raw.commercialInterest),
 		planId: cleanId(raw.planId, SLUG_PATTERN, 40),
 		signupStarted: toBool(raw.signupStarted),
 		signupCompleted: toBool(raw.signupCompleted),
 		demoInterest: toBool(raw.demoInterest),
+		aiInterest: toBool(raw.aiInterest),
 		...sanitizeContext(raw)
 	};
 };

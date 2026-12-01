@@ -31,6 +31,7 @@ export type WireEvent = {
 	visitorId: string;
 	pageviewId: string;
 	featureId?: FeatureId;
+	parentFeatureId?: FeatureId;
 	sectionId?: SectionId;
 	operationType?: OperationType;
 	planId?: string;
@@ -45,6 +46,12 @@ export type WireEvent = {
 	durationMs?: number;
 	detail?: string;
 	value?: number | string | boolean;
+	action?: string;
+	componentId?: string;
+	selectedOption?: string;
+	ctaId?: string;
+	ctaOrigin?: string;
+	interactionOrigin?: string;
 	attribution: WireAttribution;
 	device: 'mobile' | 'tablet' | 'desktop';
 	viewport: { w: number; h: number };
@@ -72,6 +79,9 @@ export type WireSnapshot = {
 	returning: boolean;
 	firstActivityAt: string;
 	lastActivityAt: string;
+	firstInteractionSeconds: number;
+	firstTouch: WireAttribution;
+	lastTouch: WireAttribution;
 	activeSeconds: number;
 	totalSeconds: number;
 	maxScroll: number;
@@ -93,10 +103,12 @@ export type WireSnapshot = {
 	signupStarted: boolean;
 	signupCompleted: boolean;
 	demoInterest: boolean;
+	aiInterest: boolean;
 	isTest: boolean;
 	automated: boolean;
 	experimentVersion: string;
 	pageVersion: string;
+	lastViewedSection?: SectionId;
 };
 
 export type Aggregates = {
@@ -112,7 +124,9 @@ export type Aggregates = {
 	started: boolean;
 	done: boolean;
 	demoInt: boolean;
+	aiInt: boolean;
 	maxScroll: number;
+	lastSection: SectionId | '';
 };
 
 export const emptyAggregates = (): Aggregates => ({
@@ -128,5 +142,7 @@ export const emptyAggregates = (): Aggregates => ({
 	started: false,
 	done: false,
 	demoInt: false,
-	maxScroll: 0
+	aiInt: false,
+	maxScroll: 0,
+	lastSection: ''
 });

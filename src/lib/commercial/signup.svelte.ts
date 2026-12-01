@@ -136,10 +136,12 @@ class SignupState {
 		const email = this.email.trim().toLowerCase();
 		if (!isValidEmail(email)) {
 			this.error = 'Informe um e-mail válido.';
+			track('SignupError', { ctaSource: this.options?.source, detail: 'invalid_email' });
 			return;
 		}
 		this.error = '';
 		this.submitting = true;
+		track('SignupSubmit', { ctaSource: this.options?.source });
 		const identity = getIdentity();
 		try {
 			const { status, data } = await post({
@@ -171,8 +173,13 @@ class SignupState {
 			else if (status === 429)
 				this.error = 'Muitas tentativas em sequência. Aguarde um instante e tente novamente.';
 			else this.error = 'Não foi possível concluir agora. Tente novamente em instantes.';
+			track('SignupError', {
+				ctaSource: this.options?.source,
+				detail: status === 429 ? 'rate_limited' : 'persist_failed'
+			});
 		} catch {
 			this.error = 'Não foi possível concluir agora. Verifique sua conexão e tente novamente.';
+			track('SignupError', { ctaSource: this.options?.source, detail: 'network_error' });
 		} finally {
 			this.submitting = false;
 		}

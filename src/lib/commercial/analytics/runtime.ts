@@ -5,6 +5,7 @@ import {
 	OPERATION_TYPES,
 	SCENARIO_IDS,
 	PAGE_VERSION,
+	canonicalFeatureId,
 	type EventName,
 	type EventProps,
 	type FeatureId,
@@ -14,6 +15,7 @@ import { CtaThrottle, DemoGate, DEMO_EVENTS, normalizeDemoProps } from './demo-g
 import { ActiveTimer, ENGAGED_THRESHOLD_MS } from './active-time.ts';
 import {
 	deriveFbc,
+	hasCampaignSignal,
 	mergeAttribution,
 	parseAttribution,
 	parseStoredAttribution,
@@ -56,13 +58,17 @@ const SESSION_KEY = 'pl_c_session';
 const AGG_KEY = 'pl_c_agg';
 const ATTR_KEY = 'pl_c_attr';
 const ATTR_TS_KEY = 'pl_c_attr_ts';
+const FIRST_TOUCH_KEY = 'pl_c_first_touch';
 const RETURNING_KEY = 'pl_c_ret';
 const IMMEDIATE: ReadonlySet<EventName> = new Set([
 	'PlanInterest',
 	'Lead',
 	'SignupOpen',
 	'SignupClose',
-	'DemoInterest'
+	'DemoInterest',
+	'FeatureInterest',
+	'SignupSubmit',
+	'SignupError'
 ]);
 const PIXEL_CUSTOM: ReadonlySet<EventName> = new Set([
 	'FeatureExplore',
@@ -203,6 +209,13 @@ function createRuntime(): Runtime {
 		attrStored,
 		parseAttribution(location.search, document.referrer, location.hostname)
 	);
+	const firstTouch: Attribution =
+		parseStoredAttribution(sessionStore.get(FIRST_TOUCH_KEY)) ??
+		(hasCampaignSignal(parseAttribution(location.search, document.referrer, location.hostname))
+			? parseAttribution(location.search, document.referrer, location.hostname)
+			: attribution);
+	if (!sessionStore.get(FIRST_TOUCH_KEY))
+		sessionStore.set(FIRST_TOUCH_KEY, JSON.stringify(firstTouch));
 	let attrTs = Number(sessionStore.get(ATTR_TS_KEY)) || wall();
 	if (!attrStored || JSON.stringify(attrStored) !== JSON.stringify(attribution)) {
 		if (!attrStored || attribution.fbclid !== attrStored.fbclid) attrTs = wall();
@@ -261,12 +274,17 @@ function createRuntime(): Runtime {
 			returning,
 			firstActivityAt: new Date(session.startedAt).toISOString(),
 			lastActivityAt: new Date(lastActivityWall).toISOString(),
+			firstInteractionSeconds: session.firstInteractionAt
+				? Math.max(0, Math.round((session.firstInteractionAt - session.startedAt) / 1000))
+				: 0,
 			activeSeconds: Math.round((baseActive + timer.activeMs(now)) / 1000),
 			totalSeconds: Math.round((baseTotal + timer.totalMs(now)) / 1000),
 			maxScroll: agg.maxScroll,
 			scrollable,
 			startedHidden: timer.startedHidden,
 			attribution: wireAttribution(),
+			firstTouch: compact({ ...firstTouch, fbp: fbp(), fbc: fbc() }),
+			lastTouch: wireAttribution(),
 			device: deviceOf(),
 			viewport: { w: window.innerWidth, h: window.innerHeight },
 			language: navigator.language || '',
@@ -282,10 +300,12 @@ function createRuntime(): Runtime {
 			signupStarted: agg.started,
 			signupCompleted: agg.done,
 			demoInterest: agg.demoInt,
+			aiInterest: agg.aiInt,
 			isTest: test,
 			automated,
 			experimentVersion: EXPERIMENT_VERSION,
-			pageVersion: PAGE_VERSION
+			pageVersion: PAGE_VERSION,
+			lastViewedSection: agg.lastSection || undefined
 		};
 	};
 
@@ -340,6 +360,9 @@ function createRuntime(): Runtime {
 		)
 			agg.scenarios.push(props.scenario);
 		switch (name) {
+			case 'SectionView':
+				if (props.sectionId) agg.lastSection = props.sectionId;
+				break;
 			case 'FeatureView':
 				if (props.featureId && !agg.viewed.includes(props.featureId))
 					agg.viewed.push(props.featureId);
@@ -347,6 +370,9 @@ function createRuntime(): Runtime {
 			case 'FeatureExplore':
 				if (props.featureId && !agg.explored.includes(props.featureId))
 					agg.explored.push(props.featureId);
+				break;
+			case 'FeatureInterest':
+				if (props.featureId === 'ai' || props.featureId === 'pulse_ai') agg.aiInt = true;
 				break;
 			case 'OperationTypeSelected':
 				if (props.operationType && OPERATION_TYPES.includes(props.operationType))
@@ -402,6 +428,9 @@ function createRuntime(): Runtime {
 			automated
 		};
 		if (props.featureId && FEATURE_IDS.includes(props.featureId)) event.featureId = props.featureId;
+		if (event.featureId) event.featureId = canonicalFeatureId(event.featureId);
+		if (props.parentFeatureId && FEATURE_IDS.includes(props.parentFeatureId))
+			event.parentFeatureId = canonicalFeatureId(props.parentFeatureId);
 		if (props.sectionId) event.sectionId = props.sectionId;
 		if (props.operationType && OPERATION_TYPES.includes(props.operationType))
 			event.operationType = props.operationType;
@@ -415,6 +444,15 @@ function createRuntime(): Runtime {
 		for (const key of ['step', 'maxStep', 'totalSteps', 'durationMs'] as const)
 			if (typeof props[key] === 'number') event[key] = props[key];
 		if (props.detail) event.detail = String(props.detail).slice(0, 80);
+		for (const key of [
+			'action',
+			'componentId',
+			'selectedOption',
+			'ctaId',
+			'ctaOrigin',
+			'interactionOrigin'
+		] as const)
+			if (props[key]) event[key] = String(props[key]).slice(0, 80);
 		if (props.value !== undefined) event.value = props.value;
 		return event;
 	};
@@ -517,6 +555,7 @@ function createRuntime(): Runtime {
 		if (!timer.isVisible() && pageVisible()) timer.setVisible(true, n);
 		renewIfStale();
 		timer.interact(n);
+		if (isInput && !session.firstInteractionAt) session.firstInteractionAt = wall();
 		if (isInput) gate.input(n);
 		lastActivityWall = wall();
 		dirty = true;

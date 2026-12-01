@@ -19,6 +19,7 @@ function observe(
 ): Disposer {
 	if (!isBrowser() || typeof IntersectionObserver === 'undefined') return () => {};
 	let armed = true;
+	let visibleTimer: ReturnType<typeof setTimeout> | undefined;
 	const attempt = () => {
 		if (!armed) return;
 		armed = false;
@@ -35,17 +36,27 @@ function observe(
 				};
 				if (isViewed(sample, criteria)) {
 					if (!armed) continue;
-					if (pageVisible()) attempt();
-					else deferUntilVisible(attempt);
-					if (!rearm && !armed) dispose();
+					if (pageVisible()) {
+						if (!visibleTimer)
+							visibleTimer = setTimeout(() => {
+								visibleTimer = undefined;
+								if (pageVisible()) attempt();
+								else deferUntilVisible(attempt);
+							}, 1000);
+					} else deferUntilVisible(attempt);
 				} else if (rearm && !entry.isIntersecting) {
 					armed = true;
+					if (visibleTimer) {
+						clearTimeout(visibleTimer);
+						visibleTimer = undefined;
+					}
 				}
 			}
 		},
 		{ threshold: VISIBILITY_THRESHOLDS }
 	);
 	const dispose = () => {
+		if (visibleTimer) clearTimeout(visibleTimer);
 		observer.disconnect();
 		disposers.delete(dispose);
 	};

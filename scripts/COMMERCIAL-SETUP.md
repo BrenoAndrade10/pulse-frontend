@@ -2,9 +2,11 @@
 
 ## Variáveis novas (Netlify, somente servidor)
 
-| Variável | Uso |
-|---|---|
+| Variável                   | Uso                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `COMMERCIAL_SHARED_SECRET` | Segredo compartilhado (mín. 16 caracteres, aleatório) enviado pelas Functions `c-track` e `c-lead` ao Apps Script. |
+
+Para a campanha V1, configure `GOOGLE_SHEETS_SPREADSHEET_ID` com o ID `1fYZkK2H8FZo338IGYfnQv79xcdna65YRLZgSdfbbP5w` da planilha `Pulse Lead | Validação Comercial V1`. Não substitua o ID usado pela campanha anterior em ambientes que ainda dependam dele.
 
 Já existentes e reutilizadas: `GOOGLE_APPS_SCRIPT_URL`, `PUBLIC_SITE_URL` (usada na checagem de Origin). Opcional: `NETLIFY_DEV=true` (definida pelo `netlify dev`) faz o `c-lead` simular sucesso sem Apps Script. Em produção, sem URL ou segredo, o `c-lead` responde 503 e o cadastro não é confirmado; o `c-track` responde `skipped:true`.
 
@@ -12,7 +14,7 @@ Já existentes e reutilizadas: `GOOGLE_APPS_SCRIPT_URL`, `PUBLIC_SITE_URL` (usad
 
 1. Abra a planilha, `Extensões > Apps Script`, e substitua o conteúdo pelo de `scripts/google-apps-script.gs`.
 2. `Configurações do projeto > Propriedades do script`: crie `COMMERCIAL_SHARED_SECRET` com o mesmo valor do Netlify.
-3. Execute `setupCommercialSheets` uma vez (autorize). Cria `CommercialSessions`, `CommercialEvents` e `CommercialLeads` com cabeçalho congelado. As abas `Leads` e `Tracking` não são alteradas.
+3. Execute `setupCommercialSheets` uma vez (autorize). Cria ou completa `Dashboard`, `CommercialSessions`, `CommercialEvents`, `CommercialLeads` e `CommercialQualification` com cabeçalhos congelados. A função é idempotente: não apaga registros nem duplica cabeçalhos. As abas `Leads` e `Tracking` não são alteradas.
 4. `Implantar > Gerenciar implantações > Editar > Nova versão` (mantém a mesma URL). Acesso: qualquer pessoa.
 5. Defina `COMMERCIAL_SHARED_SECRET` no Netlify e faça novo deploy.
 

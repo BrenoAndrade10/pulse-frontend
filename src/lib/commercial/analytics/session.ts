@@ -8,6 +8,7 @@ export type SessionRecord = {
 	flags: string[];
 	activeMs: number;
 	totalMs: number;
+	firstInteractionAt?: number;
 };
 
 export const isSessionRecord = (value: unknown): value is SessionRecord => {

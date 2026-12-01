@@ -1,5 +1,5 @@
 export const INACTIVITY_TIMEOUT_MS = 30000;
-export const ENGAGED_THRESHOLD_MS = 10000;
+export const ENGAGED_THRESHOLD_MS = 15000;
 
 export class ActiveTimer {
 	private readonly timeoutMs: number;

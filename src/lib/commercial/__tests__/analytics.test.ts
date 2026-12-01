@@ -49,8 +49,8 @@ describe('ActiveTimer', () => {
 		assert.equal(t.startedHidden, true);
 		assert.equal(t.activeMs(20000), 0);
 		t.setVisible(true, 20000);
-		assert.equal(t.activeMs(30000), 10000);
-		assert.ok(t.activeMs(30000) >= ENGAGED_THRESHOLD_MS);
+		assert.equal(t.activeMs(35000), 15000);
+		assert.ok(t.activeMs(35000) >= ENGAGED_THRESHOLD_MS);
 	});
 
 	test('interacao enquanto oculta e ignorada', () => {

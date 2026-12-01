@@ -184,10 +184,11 @@
 	const registerInterest = () => {
 		if (aiInterest) return;
 		aiInterest = true;
-		track('FeatureExplore', {
+		track('FeatureInterest', {
 			featureId: 'ai',
-			scenario: 'lead_journey',
-			detail: 'ai_interest'
+			action: 'interest',
+			componentId: 'pulse_ai_interest',
+			interactionOrigin: 'pulse_ai'
 		});
 	};
 
