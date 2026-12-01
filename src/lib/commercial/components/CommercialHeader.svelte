@@ -7,10 +7,8 @@
 	import { prefersReducedMotion } from './motion';
 
 	const navItems = [
-		{ label: 'Tracking', id: 'tracking' },
-		{ label: 'Pulse Heat', id: 'pulse-heat' },
-		{ label: 'Automações', id: 'automacoes' },
-		{ label: 'Comunicação', id: 'comunicacao' },
+		{ label: 'Como funciona', id: 'pulse-em-acao' },
+		{ label: 'Benefícios', id: 'beneficios' },
 		{ label: 'Estratégias', id: 'estrategias' },
 		{ label: 'Planos', id: 'planos' }
 	];

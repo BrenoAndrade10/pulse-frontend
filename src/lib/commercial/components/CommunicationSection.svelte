@@ -6,7 +6,6 @@
 	import DispatchExplorer from './communication/DispatchExplorer.svelte';
 	import EmailSequence from './communication/EmailSequence.svelte';
 	import InstagramAutomation from './communication/InstagramAutomation.svelte';
-	import MultichannelJourney from './communication/MultichannelJourney.svelte';
 	import PersonalizationDemo from './communication/PersonalizationDemo.svelte';
 	import IntermediateCta from './IntermediateCta.svelte';
 	import { CONSENT_NOTE } from './messages';
@@ -47,8 +46,6 @@
 				</div>
 			</div>
 		</div>
-
-		<MultichannelJourney />
 
 		<div class="cl-cm-foot">
 			<IntermediateCta

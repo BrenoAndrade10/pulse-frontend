@@ -49,7 +49,7 @@
 		background: #12101c;
 		box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
 		color: #cfc9dc;
-		font-size: 12px;
+		font-size: 13px;
 		line-height: 1.4;
 	}
 	.cl-cookie p {
@@ -65,10 +65,10 @@
 		gap: 8px;
 	}
 	.cl-cookie-actions button {
-		min-height: 36px;
+		min-height: 44px;
 		padding: 0 14px;
 		border-radius: 9px;
-		font-size: 12.5px;
+		font-size: 13px;
 		font-weight: 700;
 		cursor: pointer;
 	}

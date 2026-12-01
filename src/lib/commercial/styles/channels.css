@@ -51,7 +51,7 @@
 
 #comunicacao .cl-ch-kicker {
 	color: var(--cl-chc);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 800;
 	letter-spacing: 0.08em;
 	line-height: 1.4;
@@ -117,9 +117,9 @@
 }
 
 #comunicacao .cl-ig-kw .cl-choice-item {
-	min-height: 38px;
+	min-height: 44px;
 	padding: 0 12px;
-	font-size: 12.5px;
+	font-size: 13px;
 	letter-spacing: 0.02em;
 }
 

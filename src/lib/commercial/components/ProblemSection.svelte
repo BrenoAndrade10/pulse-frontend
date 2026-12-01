@@ -13,18 +13,17 @@
 	];
 
 	const fragmented = [
-		{ icon: 'chart', title: 'Ferramenta de tracking', text: 'Consulta os acessos' },
-		{ icon: 'cart', title: 'Gateway de pagamento', text: 'Verifica as vendas' },
-		{ icon: 'grid', title: 'Planilha', text: 'Exporta os dados' },
-		{ icon: 'filter', title: 'Segmentação', text: 'Cria a lista de leads' },
-		{ icon: 'send', title: 'Outra ferramenta', text: 'Dispara as mensagens' }
+		{ icon: 'chart', title: 'Dados em plataformas diferentes' },
+		{ icon: 'grid', title: 'Informações cruzadas em planilhas' },
+		{ icon: 'filter', title: 'Oportunidades identificadas manualmente' },
+		{ icon: 'send', title: 'Comunicações em ferramentas separadas' }
 	];
 
 	const connected = [
-		{ icon: 'database', title: 'Dados conectados', text: 'Acessos, vendas e cadastros juntos' },
-		{ icon: 'flame', title: 'Comportamento interpretado', text: 'Pulse Heat lê os sinais' },
-		{ icon: 'target', title: 'Oportunidade identificada', text: 'Lead pronto para abordagem' },
-		{ icon: 'chat', title: 'Comunicação acionável', text: 'Mensagem enviada pela Pulse' }
+		{ icon: 'database', title: 'Dados centralizados' },
+		{ icon: 'link', title: 'Jornada do lead organizada' },
+		{ icon: 'target', title: 'Oportunidades identificadas' },
+		{ icon: 'chat', title: 'Comunicação segmentada e automatizada' }
 	];
 
 	let mode = $state<Mode>('fragmented');
@@ -72,7 +71,7 @@
 	<div class="cl-wrap">
 		<header class="cl-pc-head" use:reveal>
 			<div>
-				<p class="cl-eyebrow">O PROBLEMA</p>
+				<p class="cl-eyebrow">TRANSFORMAÇÃO DA OPERAÇÃO</p>
 				<h2 id="cl-problem-title">
 					Você não precisa de mais ferramentas. Precisa que elas trabalhem juntas.
 				</h2>
@@ -106,12 +105,8 @@
 				{#each fragmented as item, index (item.title)}
 					<li class="cl-pc-item" style="--k:{index}">
 						<div class="cl-pc-win">
-							<span class="cl-pc-n">{index + 1}</span>
 							<span class="cl-pc-ico"><Icon name={item.icon} size={16} /></span>
-							<div>
-								<b>{item.title}</b>
-								<small>{item.text}</small>
-							</div>
+							<b>{item.title}</b>
 						</div>
 						{#if index < fragmented.length - 1}
 							<span class="cl-pc-link" aria-hidden="true"><i></i><i></i></span>
@@ -123,12 +118,8 @@
 				{#each connected as item, index (item.title)}
 					<li class="cl-pc-item" style="--k:{index}">
 						<div class="cl-pc-win">
-							<span class="cl-pc-n">{index + 1}</span>
 							<span class="cl-pc-ico"><Icon name={item.icon} size={16} /></span>
-							<div>
-								<b>{item.title}</b>
-								<small>{item.text}</small>
-							</div>
+							<b>{item.title}</b>
 						</div>
 						{#if index < connected.length - 1}
 							<span class="cl-pc-link" aria-hidden="true"><i></i><i></i></span>
@@ -141,8 +132,8 @@
 		<p class="cl-pc-cap" aria-live="polite">
 			<span>
 				{mode === 'fragmented'
-					? '5 ferramentas e etapas manuais: os dados e as ações não se conectam.'
-					: 'Do dado à comunicação, no mesmo ecossistema.'}
+					? 'Cada etapa depende de uma ferramenta e de trabalho manual.'
+					: 'Da informação à comunicação, em um só fluxo.'}
 			</span>
 			<small>Ilustração conceitual.</small>
 		</p>

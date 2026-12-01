@@ -104,6 +104,12 @@
 	scroll-margin-top: 92px;
 }
 
+@media (max-width: 719px) {
+	.cl-sec {
+		padding-block: 44px;
+	}
+}
+
 .cl-sec:focus,
 .cl-sec:focus-visible {
 	outline: none;
@@ -565,5 +571,26 @@
 @media (min-width: 1024px) {
 	.cl-page {
 		--cl-pad: 32px;
+	}
+}
+
+@media (max-width: 700px) {
+	.cl-page small,
+	.cl-page .cl-eyebrow,
+	.cl-page .cl-tag,
+	.cl-page .cl-chip,
+	.cl-page .cl-hv-steps,
+	.cl-page .cl-ac-lab,
+	.cl-page .cl-ac-av,
+	.cl-page .cl-ac-detect,
+	.cl-page .cl-ac-id,
+	.cl-page .cl-ac-card-label,
+	.cl-page .cl-ac-chip,
+	.cl-page .cl-ac-fn,
+	.cl-page .cl-chat-day,
+	.cl-page .cl-bub,
+	.cl-page .cl-var,
+	.cl-page .cl-bub-meta {
+		font-size: max(12px, 1em) !important;
 	}
 }

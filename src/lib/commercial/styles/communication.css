@@ -370,9 +370,9 @@
 
 	#comunicacao .cl-dx-modes .cl-choice-item {
 		flex: 1 1 auto;
-		min-height: 38px;
+		min-height: 44px;
 		padding: 0 8px;
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	#comunicacao .cl-dx-long {
@@ -389,9 +389,9 @@
 	}
 
 	#comunicacao .cl-dx-chan {
-		min-height: 32px;
+		min-height: 40px;
 		padding: 0 9px;
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	#comunicacao .cl-dx-chans {

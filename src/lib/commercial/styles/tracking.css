@@ -122,7 +122,7 @@
 #tracking .cl-tj-copy small {
 	display: block;
 	color: var(--cl-dim);
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.2;
 }
 
@@ -142,7 +142,7 @@
 	border: 1px solid rgba(255, 181, 71, 0.45);
 	border-radius: 999px;
 	color: var(--cl-warm);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 700;
 	line-height: 1.5;
 	white-space: nowrap;
@@ -190,7 +190,7 @@
 
 #tracking .cl-tj-fields dt {
 	color: var(--cl-dim);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
@@ -198,7 +198,7 @@
 
 #tracking .cl-tj-fields dd {
 	margin: 2px 0 0;
-	font-size: 13.5px;
+	font-size: 14px;
 	line-height: 1.35;
 	overflow-wrap: anywhere;
 }
@@ -222,7 +222,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	min-height: 40px;
+	min-height: 44px;
 	padding: 0;
 	border: 0;
 	background: transparent;

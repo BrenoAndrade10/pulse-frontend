@@ -26,6 +26,12 @@
 	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
 }
 
+@media (max-width: 430px) {
+	.cl-phone {
+		height: 380px;
+	}
+}
+
 .cl-phone-notch {
 	position: absolute;
 	top: 6px;
@@ -403,6 +409,15 @@
 	border-color: #2a2a40;
 	border-radius: 14px;
 	box-shadow: none;
+}
+
+.cl-phone-fig.is-compact.is-bare .cl-phone {
+	height: auto;
+	min-height: var(--ph-h, 320px);
+}
+
+.cl-phone-fig.is-compact.is-bare .cl-chat-body {
+	overflow: visible;
 }
 
 .cl-phone-fig.is-compact .cl-chat-body {

@@ -4,19 +4,20 @@
 	import '#lib/commercial/styles/base.css';
 	import '#lib/commercial/styles/hero.css';
 	import '#lib/commercial/styles/sections.css';
-	import AutomationsSection from '#lib/commercial/components/AutomationsSection.svelte';
+	import ActionSection from '#lib/commercial/components/ActionSection.svelte';
+	import BenefitsSection from '#lib/commercial/components/BenefitsSection.svelte';
+	import DeepDive from '#lib/commercial/components/DeepDive.svelte';
+	import PainSection from '#lib/commercial/components/PainSection.svelte';
 	import ConsentNotice from '#lib/commercial/components/ConsentNotice.svelte';
 	import CommercialFooter from '#lib/commercial/components/CommercialFooter.svelte';
 	import CommercialHeader from '#lib/commercial/components/CommercialHeader.svelte';
-	import CommunicationSection from '#lib/commercial/components/CommunicationSection.svelte';
-	import HeatSection from '#lib/commercial/components/HeatSection.svelte';
+	import Faq from '#lib/commercial/components/Faq.svelte';
 	import HeroSection from '#lib/commercial/components/HeroSection.svelte';
 	import IntegrationsAiSection from '#lib/commercial/components/IntegrationsAiSection.svelte';
 	import PricingSection from '#lib/commercial/components/PricingSection.svelte';
 	import ProblemSection from '#lib/commercial/components/ProblemSection.svelte';
 	import SignupModal from '#lib/commercial/components/SignupModal.svelte';
 	import StrategiesSection from '#lib/commercial/components/StrategiesSection.svelte';
-	import TrackingSection from '#lib/commercial/components/TrackingSection.svelte';
 
 	onMount(() => initAnalytics());
 </script>
@@ -42,14 +43,15 @@
 	<CommercialHeader />
 	<main>
 		<HeroSection />
+		<PainSection />
 		<ProblemSection />
-		<TrackingSection />
-		<HeatSection />
-		<AutomationsSection />
-		<CommunicationSection />
+		<ActionSection />
+		<DeepDive />
+		<BenefitsSection />
 		<StrategiesSection />
-		<IntegrationsAiSection />
 		<PricingSection />
+		<IntegrationsAiSection />
+		<Faq />
 	</main>
 	<CommercialFooter />
 </div>

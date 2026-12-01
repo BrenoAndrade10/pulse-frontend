@@ -1,0 +1,82 @@
+#pain.cl-sec {
+	padding-block: 32px;
+}
+
+#pain .cl-pain-grid {
+	display: grid;
+	gap: 14px;
+	align-items: center;
+}
+
+#pain h2 {
+	max-width: 20ch;
+	font-size: clamp(25px, 6.6vw, 36px);
+}
+
+#pain .cl-sub {
+	margin-top: 10px;
+	font-size: 14.5px;
+	line-height: 1.5;
+}
+
+#pain .cl-pain-list {
+	display: grid;
+	border-top: 1px solid var(--cl-line);
+}
+
+#pain .cl-pain-list li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--cl-line);
+	color: var(--cl-fg);
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+#pain .cl-pain-ico {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: var(--cl-line);
+	color: var(--cl-violet-hi);
+}
+
+#pain .cl-pain-close {
+	margin-top: 16px;
+	padding-left: 14px;
+	border-left: 3px solid var(--cl-violet);
+	color: var(--cl-mut);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+#pain .cl-pain-close strong {
+	display: block;
+	color: var(--cl-fg);
+}
+
+@media (min-width: 900px) {
+	#pain.cl-sec {
+		padding-block: 48px;
+	}
+
+	#pain .cl-pain-grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 56px;
+	}
+
+	#pain h2 {
+		max-width: 19ch;
+	}
+
+	#pain .cl-pain-close {
+		margin-top: 28px;
+		font-size: 19px;
+	}
+}

@@ -122,8 +122,8 @@
 			{#if signup.phase === 'form'}
 				<h2 id="cl-signup-title" class="cl-modal-title">Acesso antecipado</h2>
 				<p id="cl-signup-desc" class="cl-modal-text">
-					A Pulse Lead está em desenvolvimento. Cadastre-se para receber informações sobre o acesso
-					antecipado e as condições de lançamento.
+					Informe seu e-mail para entrar na lista de acesso antecipado da Pulse. Sem cobrança neste
+					momento.
 				</p>
 				<form class="cl-form" onsubmit={submit} novalidate>
 					<label class="cl-label" for="cl-signup-email">E-mail</label>
@@ -181,6 +181,20 @@
 					Estamos construindo uma nova forma de gerenciar operações digitais. Em breve, entraremos
 					em contato com novidades sobre o acesso à plataforma.
 				</p>
+				<div class="cl-demo">
+					{#if signup.demoRequested}
+						<p class="cl-ok" role="status">Interesse em demonstração registrado. Obrigado!</p>
+					{:else}
+						<button
+							type="button"
+							class="cl-su-btn"
+							disabled={signup.detailsStatus === 'saving'}
+							onclick={() => void signup.requestDemo()}
+						>
+							Quero participar de uma demonstração
+						</button>
+					{/if}
+				</div>
 				<form class="cl-form cl-details" onsubmit={save} novalidate>
 					<p class="cl-optional">Opcional: conte um pouco mais sobre você.</p>
 					<label class="cl-label" for="cl-signup-name">Nome</label>
@@ -204,7 +218,7 @@
 						maxlength="32"
 						bind:value={signup.whatsapp}
 					/>
-					<label class="cl-label" for="cl-signup-op">Tipo de operação</label>
+					<label class="cl-label" for="cl-signup-op">Modelo de operação</label>
 					<select
 						id="cl-signup-op"
 						class="cl-input"
@@ -216,23 +230,18 @@
 						<option value="traditional_launch">Lançamento tradicional</option>
 						<option value="evergreen">Vendas no perpétuo</option>
 					</select>
-					<label class="cl-check">
-						<input
-							type="checkbox"
-							name="demoInterest"
-							checked={signup.demoInterest}
-							onchange={(e) => signup.setDemoInterest(e.currentTarget.checked)}
-						/>
-						<span>Tenho interesse em uma demonstração individual.</span>
-					</label>
 					{#if signup.detailsError}
 						<p class="cl-error" role="alert">{signup.detailsError}</p>
 					{/if}
-					{#if signup.detailsStatus === 'saved'}
+					{#if signup.detailsStatus === 'saved' && !signup.demoRequested}
 						<p class="cl-ok" role="status">Informações salvas. Obrigado!</p>
 					{/if}
 					<div class="cl-actions">
-						<button type="submit" class="cl-su-btn" disabled={signup.detailsStatus === 'saving'}>
+						<button
+							type="submit"
+							class="cl-su-btn cl-su-btn-ghost"
+							disabled={signup.detailsStatus === 'saving'}
+						>
 							{signup.detailsStatus === 'saving' ? 'Salvando…' : 'Salvar informações'}
 						</button>
 						<button type="button" class="cl-su-btn cl-su-btn-ghost" onclick={() => signup.close()}>

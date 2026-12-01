@@ -48,6 +48,11 @@ export type OperationType = (typeof OPERATION_TYPES)[number];
 export const SECTION_IDS = [
 	'hero',
 	'problem',
+	'pain',
+	'action',
+	'deep_dive',
+	'benefits',
+	'faq',
 	'tracking',
 	'pulse_heat',
 	'automations',

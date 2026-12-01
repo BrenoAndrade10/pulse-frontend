@@ -69,6 +69,7 @@ class SignupState {
 	whatsapp = $state('');
 	operationType = $state<OperationType | ''>('');
 	demoInterest = $state(false);
+	demoRequested = $state(false);
 	detailsStatus = $state<DetailsStatus>('idle');
 	detailsError = $state('');
 	options = $state<SignupOpenOptions | null>(null);
@@ -183,6 +184,13 @@ class SignupState {
 			sessionStore.set(DEMO_KEY, '1');
 			track('DemoInterest', { ctaSource: this.options?.source, planId: this.options?.planId });
 		}
+	}
+
+	async requestDemo(): Promise<void> {
+		if (this.detailsStatus === 'saving' || this.phase !== 'success' || this.demoRequested) return;
+		this.setDemoInterest(true);
+		await this.saveDetails();
+		if (this.detailsStatus === 'saved') this.demoRequested = true;
 	}
 
 	async saveDetails(): Promise<void> {

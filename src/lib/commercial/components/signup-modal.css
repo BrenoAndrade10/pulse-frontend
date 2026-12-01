@@ -68,7 +68,7 @@
 .cl-label {
 	margin-top: 4px;
 	color: #cfc9dc;
-	font-size: 0.85rem;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
 .cl-input {
@@ -157,7 +157,7 @@
 .cl-optional {
 	margin: 6px 0 0;
 	color: #8f88a6;
-	font-size: 0.78rem;
+	font-size: 0.75rem;
 	line-height: 1.5;
 }
 .cl-optional {
@@ -173,12 +173,12 @@
 .cl-error {
 	margin: 0;
 	color: #ff8da0;
-	font-size: 0.85rem;
+	font-size: 0.875rem;
 }
 .cl-ok {
 	margin: 0;
 	color: #7ee0a8;
-	font-size: 0.85rem;
+	font-size: 0.875rem;
 }
 .cl-details {
 	margin-top: 4px;
@@ -223,4 +223,13 @@
 	.cl-su-btn {
 		transition: none;
 	}
+}
+.cl-demo {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 4px;
+}
+.cl-demo .cl-su-btn {
+	margin-top: 0;
 }
