@@ -148,11 +148,10 @@
 		<div class="cl-ht-top">
 			<div class="cl-ht-copy" use:reveal>
 				<p class="cl-eyebrow">PULSE HEAT</p>
-				<h2 id="cl-heat-title">Nem todos os seus leads precisam da mesma abordagem.</h2>
+				<h2 id="cl-heat-title">Nem todos os leads demonstram o mesmo nível de interesse.</h2>
 				<p class="cl-sub">
-					Enquanto alguns leads estão conhecendo sua oferta, outros já demonstram sinais de
-					interesse. O Pulse Heat transforma essas interações em inteligência para ajudar você a
-					priorizar sua comunicação.
+					O Pulse Heat organiza os sinais de comportamento dos seus leads para ajudar você a
+					identificar diferentes níveis de engajamento e priorizar oportunidades na sua operação.
 				</p>
 			</div>
 

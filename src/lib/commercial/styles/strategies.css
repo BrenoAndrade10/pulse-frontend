@@ -114,6 +114,23 @@
 	line-height: 1.5;
 }
 
+.cl-st-extra {
+	margin-top: 2px;
+}
+
+.cl-st-extra summary {
+	padding: 8px 0;
+	color: var(--cl-violet-hi);
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.cl-st-extra[open] {
+	display: grid;
+	gap: 10px;
+}
+
 .cl-st-case b,
 .cl-st-benefit b {
 	display: block;

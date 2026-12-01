@@ -20,8 +20,8 @@ export const scenarios: Scenario[] = [
 		label: 'Lançamento pago',
 		accent: '#ff7a59',
 		description: [
-			'Acompanhe a jornada desde a compra do ingresso até a oferta principal.',
-			'Automatize confirmações, lembretes e comunicações segmentadas.'
+			'Acompanhe a jornada desde a aquisição e compra do ingresso até o engajamento no evento.',
+			'Identifique oportunidades relacionadas à oferta principal e use a comunicação para executar a estratégia.'
 		],
 		situation:
 			'Um participante compra o ingresso de um evento pago e, depois, visita a página da oferta principal.',
@@ -39,7 +39,7 @@ export const scenarios: Scenario[] = [
 		label: 'Lançamento tradicional',
 		accent: '#38bdf8',
 		description: [
-			'Organize os CPLs, programe disparos e acompanhe o engajamento dos leads até a abertura do carrinho.'
+			'Acompanhe a captação, a entrada nos grupos, o consumo dos conteúdos, o engajamento e as oportunidades durante a abertura do carrinho.'
 		],
 		situation:
 			'Você faz um lançamento com três CPLs e precisa coordenar a comunicação enquanto acompanha o comportamento dos leads.',
@@ -57,7 +57,7 @@ export const scenarios: Scenario[] = [
 		label: 'Vendas no perpétuo',
 		accent: '#3ddc97',
 		description: [
-			'Construa réguas contínuas de relacionamento, identifique sinais de interesse e configure ações de recuperação.'
+			'Entenda a origem dos leads, acompanhe seu comportamento ao longo do relacionamento e identifique oportunidades comerciais continuamente.'
 		],
 		situation: 'Um lead demonstra interesse pela sua oferta, mas ainda não realiza a compra.',
 		benefit: 'Sinais de interesse viram novas oportunidades comerciais, sem trabalho manual.',

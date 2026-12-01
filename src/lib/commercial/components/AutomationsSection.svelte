@@ -417,10 +417,10 @@
 	<div class="cl-wrap">
 		<header class="cl-head" use:reveal>
 			<p class="cl-eyebrow">AUTOMAÇÕES</p>
-			<h2 id="cl-auto-title">Não apenas identifique oportunidades. Aja sobre elas.</h2>
+			<h2 id="cl-auto-title">Transforme inteligência em ação.</h2>
 			<p class="cl-sub">
-				O tracking gera dados, o Pulse Heat os transforma em inteligência e as automações
-				transformam inteligência em ação.
+				Utilize os dados e o comportamento dos seus leads para criar comunicações mais relevantes,
+				automatizar tarefas operacionais e agir sobre as oportunidades identificadas.
 			</p>
 		</header>
 

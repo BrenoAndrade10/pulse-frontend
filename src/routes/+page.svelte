@@ -14,6 +14,7 @@
 	import Faq from '#lib/commercial/components/Faq.svelte';
 	import HeroSection from '#lib/commercial/components/HeroSection.svelte';
 	import IntegrationsAiSection from '#lib/commercial/components/IntegrationsAiSection.svelte';
+	import OperationOverview from '#lib/commercial/components/OperationOverview.svelte';
 	import PricingSection from '#lib/commercial/components/PricingSection.svelte';
 	import ProblemSection from '#lib/commercial/components/ProblemSection.svelte';
 	import SignupModal from '#lib/commercial/components/SignupModal.svelte';
@@ -45,6 +46,7 @@
 		<HeroSection />
 		<PainSection />
 		<ProblemSection />
+		<OperationOverview />
 		<ActionSection />
 		<DeepDive />
 		<BenefitsSection />

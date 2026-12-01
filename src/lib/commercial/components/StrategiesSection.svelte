@@ -53,8 +53,11 @@
 							{#each item.description as line (line)}
 								<p class="cl-st-desc">{line}</p>
 							{/each}
-							<p class="cl-st-case"><b>Cenário</b>{item.situation}</p>
-							<p class="cl-st-benefit"><b>Principal benefício</b>{item.benefit}</p>
+							<details class="cl-st-extra">
+								<summary>Ver contexto e benefício</summary>
+								<p class="cl-st-case"><b>Cenário</b>{item.situation}</p>
+								<p class="cl-st-benefit"><b>Principal benefício</b>{item.benefit}</p>
+							</details>
 						</div>
 						<div class="cl-st-visual">
 							<StrategyDemo scenario={item} />

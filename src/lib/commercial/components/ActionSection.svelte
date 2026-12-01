@@ -205,14 +205,11 @@
 >
 	<div class="cl-wrap">
 		<header class="cl-ac-head" use:reveal>
-			<p class="cl-eyebrow">PULSE EM AÇÃO</p>
-			<h2 id="cl-ac-title">
-				Você já investe para conquistar seus leads. Quantas oportunidades passam despercebidas
-				depois que eles entram na sua operação?
-			</h2>
+			<p class="cl-eyebrow">JORNADA INDIVIDUAL</p>
+			<h2 id="cl-ac-title">Da visão de toda a operação ao comportamento de cada lead.</h2>
 			<p class="cl-sub">
-				A Pulse conecta os dados, o comportamento e a comunicação dos seus leads para ajudar sua
-				operação a identificar oportunidades e agir no momento certo.
+				Além de acompanhar os indicadores do seu lançamento, você pode entender como cada lead
+				interage com sua estratégia, desde a primeira identificação até as oportunidades comerciais.
 			</p>
 		</header>
 

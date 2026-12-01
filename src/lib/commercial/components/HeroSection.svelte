@@ -33,8 +33,8 @@
 			<p class="cl-eyebrow cl-hero-eyebrow">INTELIGÊNCIA PARA LANÇAMENTOS E VENDAS NO PERPÉTUO</p>
 			<h1 id="cl-hero-title">Toda a sua operação digital. Finalmente conectada.</h1>
 			<p class="cl-lead">
-				Identifique oportunidades de venda, automatize sua comunicação e tenha controle sobre seus
-				leads sem depender de ferramentas desconectadas.
+				Entenda de onde vêm seus melhores leads, acompanhe toda a sua jornada, identifique
+				oportunidades de venda e transforme dados em decisões e automações inteligentes.
 			</p>
 			<div class="cl-cta-row">
 				<a class="cl-btn cl-btn-primary cl-hero-main" href="#planos" onclick={primary}
@@ -60,16 +60,20 @@
 					</div>
 					<div class="cl-hv-kpis">
 						<div>
-							<b use:countUp={{ to: 1284 }}>1.284</b><small>Leads acompanhados</small>
+							<b use:countUp={{ to: 5240 }}>5.240</b><small>Leads acompanhados</small>
 						</div>
 						<div>
-							<b use:countUp={{ to: 47, duration: 1100 }}>47</b><small>Maior engajamento</small>
+							<b>28%</b><small>Melhor proporção de Heat</small>
 						</div>
 						<div>
-							<b use:countUp={{ to: 18, duration: 1000 }}>18</b><small>Para recuperar</small>
+							<b use:countUp={{ to: 847, duration: 1000 }}>847</b><small
+								>Leads com Heat elevado</small
+							>
 						</div>
 						<div>
-							<b use:countUp={{ to: 12, duration: 900 }}>12</b><small>Automações programadas</small>
+							<b use:countUp={{ to: 326, duration: 900 }}>326</b><small
+								>Oportunidades comerciais</small
+							>
 						</div>
 					</div>
 					<div class="cl-hv-lead">
